@@ -30,12 +30,6 @@
   "dependencies": {
     "natural-compare": "^1.4.0"
   },
-  "pnpm": {
-    "overrides": {
-      "glob": "^15.0.3",
-      "minimatch": "^11.0.13"
-    }
-  },
   "repository": {
     "type": "git",
     "url": "https://github.com/fxOne/eslint-plugin-sort-keys-shorthand"

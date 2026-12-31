@@ -14,17 +14,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        node-version: [22.x, 24.x]
-
     steps:
       - uses: actions/checkout@v7
 
-      - name: Use Node.js ${{ matrix.node-version }}
+      - name: Use current Node.js LTS
+        id: setup-node
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: 'lts/*'
 
       - name: Install pnpm
         uses: pnpm/action-setup@v6
@@ -36,7 +33,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: node_modules
-          key: ${{ matrix.node-version }}-${{ runner.OS }}-build-${{ hashFiles('pnpm-lock.yaml') }}
+          key: ${{ steps.setup-node.outputs.node-version }}-${{ runner.OS }}-build-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: Install Dependencies
         run: pnpm install

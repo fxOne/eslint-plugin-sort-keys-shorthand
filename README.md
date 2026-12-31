@@ -7,7 +7,7 @@ Extended sort-keys rule with shorthand property support, since ESLint doesn't wa
 ## Requirements
 
 - **ESLint 10+**
-- **Node.js 20+**
+- **Node.js:** any version supported by ESLint 10. Tests run on the current LTS.
 
 > **Note:** For ESLint 9 support, use [v3.x](https://github.com/fxOne/eslint-plugin-sort-keys-shorthand/tree/v3.0.0).
 
